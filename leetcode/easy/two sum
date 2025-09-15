@@ -1,0 +1,23 @@
+class Solution(object):   
+
+
+    def twoSum(self, nums, target):
+        """
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        """
+
+    
+
+        lennums = len(nums)
+        for j in range(len(nums)):
+
+            subtarget = target- nums[j]
+
+
+            for i in range(len(nums)):
+                if i == j:
+                    continue
+                if nums[i] == subtarget:
+                    return [j, i]

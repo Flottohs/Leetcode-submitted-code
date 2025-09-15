@@ -1,0 +1,25 @@
+class Solution(object):
+    def longestCommonPrefix(self, strs):
+        """
+        :type strs: List[str]
+        :rtype: str
+        """
+        #find the shortest length
+        # 2 loops
+        mlen = min(len(w) for w in strs)#assigns each cell in strs as word, and finds which is the shortest
+        prfx =""
+
+        for i in range(mlen):
+            char = strs[0][i]
+            for w in strs:
+                if w[i] != char:
+                    return prfx
+
+            prfx += char#because its a string it allows the + operator
+            
+        return prfx
+
+
+
+
+                

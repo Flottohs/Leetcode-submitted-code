@@ -1,0 +1,38 @@
+class Solution(object):#how to do without using a lot of memory
+    def maxFreqSum(self, s):
+        """
+        :type s: str
+        :rtype: int
+        """
+
+
+        vowels = 'aeiou'
+        consonant = 'bcdfghjklmnpqrstvwxyz'
+        vowel_count = {}
+        consonant_count = {}
+        
+        for c in s: 
+            if c in vowels:
+                if c not in vowel_count:
+                    vowel_count[c] = 1
+                else:
+                    vowel_count[c] += 1
+            if c in consonant:
+                if c not in consonant_count:
+                    consonant_count[c] = 1
+                else:
+                    consonant_count[c] += 1
+
+
+        if vowel_count:
+            max_vowel_freq = max(vowel_count.values())
+        else:
+            max_vowel_freq = 0
+
+        if consonant_count:
+            max_consonant_freq = max(consonant_count.values())
+        else:
+            max_consonant_freq = 0
+
+        score = max_vowel_freq + max_consonant_freq
+        return score

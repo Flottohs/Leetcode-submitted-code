@@ -1,0 +1,19 @@
+class Solution(object):
+    def romanToInt(self, s):
+        """
+        :type s: str
+        :rtype: int
+        """
+        romanvalues = {'I':1,'V':5,'X':10,'L':50,'C':100,'D':500,'M':1000}
+
+        total = 0
+        i = 0
+        while i < len(s):
+            # check subtractive pair
+            if i + 1 < len(s) and romanvalues[s[i]] < romanvalues[s[i+1]]:
+                total += romanvalues[s[i+1]] - romanvalues[s[i]]
+                i += 2  # skip the pair
+            else:
+                total += romanvalues[s[i]]
+                i += 1
+        return total
